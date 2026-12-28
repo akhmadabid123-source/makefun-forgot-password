@@ -14,27 +14,11 @@ ENTRY = ("My password was my grandma's Wi-Fi name plus her house "
          "number; she moved in March and took my entire login "
          "strategy with her.")
 
-
-def render(entry):
-    if "\n" in entry:
-        raise ValueError("entry must be a single line")
-    if not 1 <= len(entry) <= 140:
-        raise ValueError("entry is %d characters" % len(entry))
-    return entry
-
-
 def main():
-    line = render(ENTRY)
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    try:
-        os.makedirs(out_dir, exist_ok=True)
-        with open(os.path.join(out_dir, "entry.txt"), "w",
-                  encoding="utf-8") as fh:
-            fh.write(line)
-    except OSError:
-        pass
-    print(line)
-
+    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out, exist_ok=True)
+    open(os.path.join(out, "entry.txt"), "w", encoding="utf-8").write(ENTRY)
+    print(ENTRY)
 
 if __name__ == "__main__":
     main()
